@@ -1,0 +1,25 @@
+﻿@model IEnumerable<Event>
+
+<h1>Events</h1>
+
+<a asp-action="Create" class="btn btn-primary">Create Event</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Start</th>
+            <th>End</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var e in Model)
+        {
+            <tr>
+                <td>@e.Name</td>
+                <td>@e.StartDate.ToShortDateString()</td>
+                <td>@e.EndDate.ToShortDateString()</td>
+            </tr>
+        }
+    </tbody>
+</table>
